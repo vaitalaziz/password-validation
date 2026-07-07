@@ -3,7 +3,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class PasswordValidatorTest {
-
+    // minimum length test cases
     @Test
     void shouldReturnFalseWhenPasswordHasSevenCharacters() {
         assertFalse(PasswordValidator.hasMinLength("Abc1234", 8));
@@ -25,8 +25,34 @@ class PasswordValidatorTest {
     }
 
     @Test
-    void shouldReturnFalseWhenPasswordIsNull() {
+    void hasMinLengthShouldReturnFalseWhenPasswordIsNull() {
         assertFalse(PasswordValidator.hasMinLength(null, 8));
+    }
+
+    // contain digit test cases
+    @Test
+    void shouldReturnFalseWhenPasswordHasNoDigit() {
+        assertFalse(PasswordValidator.containsDigit("Password"));
+    }
+
+    @Test
+    void shouldReturnTrueWhenPasswordHasOneDigit() {
+        assertTrue(PasswordValidator.containsDigit("Password1"));
+    }
+
+    @Test
+    void shouldReturnTrueWhenPasswordHasMultipleDigits() {
+        assertTrue(PasswordValidator.containsDigit("Pass123"));
+    }
+
+    @Test
+    void shouldReturnTrueWhenPasswordContainsOnlyDigits() {
+        assertTrue(PasswordValidator.containsDigit("123456"));
+    }
+
+    @Test
+    void containsDigitShouldReturnFalseWhenPasswordIsNull() {
+        assertFalse(PasswordValidator.containsDigit(null));
     }
 
 }
