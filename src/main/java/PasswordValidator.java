@@ -81,4 +81,19 @@ public final class PasswordValidator {
 
         return true;
     }
+
+    public static boolean containsSpecialChar(String password, String allowed) {
+
+        if (password == null) {
+            return false;
+        }
+
+        for (char c : password.toCharArray()) {
+            if (allowed.indexOf(c) != -1) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

@@ -143,4 +143,25 @@ class PasswordValidatorTest {
         assertFalse(PasswordValidator.isValid(null));
     }
 
+    // special char test cases
+    @Test
+    void containsSpecialCharShouldReturnTrueWhenPasswordContainsExclamation() {
+        assertTrue(PasswordValidator.containsSpecialChar("Password1!", "!@#$%^&*()-_+=?.,;:"));
+    }
+
+    @Test
+    void containsSpecialCharShouldReturnTrueWhenPasswordContainsAtSign() {
+        assertTrue(PasswordValidator.containsSpecialChar("Password1@", "!@#$%^&*()-_+=?.,;:"));
+    }
+
+    @Test
+    void containsSpecialCharShouldReturnFalseWhenPasswordHasNoSpecialCharacter() {
+        assertFalse(PasswordValidator.containsSpecialChar("Password1", "!@#$%^&*()-_+=?.,;:"));
+    }
+
+    @Test
+    void containsSpecialCharShouldReturnFalseWhenPasswordIsNull() {
+        assertFalse(PasswordValidator.containsSpecialChar(null, "!@#$%^&*()-_+=?.,;:"));
+    }
+
 }
