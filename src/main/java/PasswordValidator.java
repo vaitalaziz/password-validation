@@ -1,3 +1,4 @@
+import java.util.Locale;
 import java.util.Set;
 
 public final class PasswordValidator {
@@ -57,10 +58,27 @@ public final class PasswordValidator {
             return false;
         }
 
-        return COMMON_PASSWORDS.contains(password.trim().toLowerCase());
+        return COMMON_PASSWORDS.contains(password.trim().toLowerCase(Locale.ROOT));
     }
 
     public static boolean isValid(String password) {
-        return false;
+
+        if (!hasMinLength(password, 8)) {
+            return false;
+        }
+
+        if (!containsDigit(password)) {
+            return false;
+        }
+
+        if (!containsUpperAndLower(password)) {
+            return false;
+        }
+
+        if (isCommonPassword(password)) {
+            return false;
+        }
+
+        return true;
     }
 }

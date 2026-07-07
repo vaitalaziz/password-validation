@@ -107,4 +107,40 @@ class PasswordValidatorTest {
         assertFalse(PasswordValidator.isCommonPassword(null));
     }
 
+    // isValid test cases
+    @Test
+    void isValidShouldReturnTrueForValidPassword() {
+        assertTrue(PasswordValidator.isValid("Abcdef1g"));
+    }
+
+    @Test
+    void isValidShouldReturnFalseWhenTooShort() {
+        assertFalse(PasswordValidator.isValid("Abc1def"));
+    }
+
+    @Test
+    void isValidShouldReturnFalseWhenNoDigit() {
+        assertFalse(PasswordValidator.isValid("Abcdefgh"));
+    }
+
+    @Test
+    void isValidShouldReturnFalseWhenNoUppercase() {
+        assertFalse(PasswordValidator.isValid("abcdefg1"));
+    }
+
+    @Test
+    void isValidShouldReturnFalseWhenNoLowercase() {
+        assertFalse(PasswordValidator.isValid("ABCDEFG1"));
+    }
+
+    @Test
+    void isValidShouldReturnFalseWhenCommonPassword() {
+        assertFalse(PasswordValidator.isValid("Passwort1"));
+    }
+
+    @Test
+    void isValidShouldReturnFalseWhenPasswordIsNull() {
+        assertFalse(PasswordValidator.isValid(null));
+    }
+
 }
