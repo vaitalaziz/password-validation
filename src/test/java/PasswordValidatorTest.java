@@ -81,4 +81,30 @@ class PasswordValidatorTest {
         assertFalse(PasswordValidator.containsUpperAndLower(null));
     }
 
+    // is common password cases
+    @Test
+    void isCommonPasswordShouldReturnTrueForPassword() {
+        assertTrue(PasswordValidator.isCommonPassword("password"));
+    }
+
+    @Test
+    void isCommonPasswordShouldReturnTrueForPasswort1() {
+        assertTrue(PasswordValidator.isCommonPassword("Passwort1"));
+    }
+
+    @Test
+    void isCommonPasswordShouldReturnFalseForStrongPassword() {
+        assertFalse(PasswordValidator.isCommonPassword("MyStrong123"));
+    }
+
+    @Test
+    void isCommonPasswordShouldIgnoreUpperAndLowerCase() {
+        assertTrue(PasswordValidator.isCommonPassword("PASSWORD"));
+    }
+
+    @Test
+    void isCommonPasswordShouldReturnFalseWhenPasswordIsNull() {
+        assertFalse(PasswordValidator.isCommonPassword(null));
+    }
+
 }

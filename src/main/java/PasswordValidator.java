@@ -1,4 +1,12 @@
+import java.util.Set;
+
 public final class PasswordValidator {
+    private static final Set<String> COMMON_PASSWORDS = Set.of(
+            "password",
+            "passwort1",
+            "12345678",
+            "aa345678"
+    );
 
     public static boolean hasMinLength(String password, int min) {
         if (password == null) {
@@ -44,7 +52,12 @@ public final class PasswordValidator {
     }
 
     public static boolean isCommonPassword(String password) {
-        return false;
+
+        if (password == null) {
+            return false;
+        }
+
+        return COMMON_PASSWORDS.contains(password.trim().toLowerCase());
     }
 
     public static boolean isValid(String password) {
