@@ -79,6 +79,10 @@ public final class PasswordValidator {
             return false;
         }
 
+        if (!containsSpecialChar(password, "!@#$%^&*()-_+=?.,;:")) {
+            return false;
+        }
+
         return true;
     }
 

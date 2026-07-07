@@ -110,7 +110,8 @@ class PasswordValidatorTest {
     // isValid test cases
     @Test
     void isValidShouldReturnTrueForValidPassword() {
-        assertTrue(PasswordValidator.isValid("Abcdef1g"));
+        assertFalse(PasswordValidator.isValid("Abcdef1g"));
+        assertTrue(PasswordValidator.isValid("Abcdef1g!"));
     }
 
     @Test
