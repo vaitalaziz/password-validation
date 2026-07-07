@@ -55,4 +55,30 @@ class PasswordValidatorTest {
         assertFalse(PasswordValidator.containsDigit(null));
     }
 
+    // contain upper or lower cases
+    @Test
+    void containsUpperAndLowerShouldReturnFalseWhenOnlyUppercase() {
+        assertFalse(PasswordValidator.containsUpperAndLower("PASSWORD"));
+    }
+
+    @Test
+    void containsUpperAndLowerShouldReturnFalseWhenOnlyLowercase() {
+        assertFalse(PasswordValidator.containsUpperAndLower("password"));
+    }
+
+    @Test
+    void containsUpperAndLowerShouldReturnTrueWhenMixedCase() {
+        assertTrue(PasswordValidator.containsUpperAndLower("Password"));
+    }
+
+    @Test
+    void containsUpperAndLowerShouldReturnFalseWhenSingleLetter() {
+        assertFalse(PasswordValidator.containsUpperAndLower("A"));
+    }
+
+    @Test
+    void containsUpperAndLowerShouldReturnFalseWhenPasswordIsNull() {
+        assertFalse(PasswordValidator.containsUpperAndLower(null));
+    }
+
 }
